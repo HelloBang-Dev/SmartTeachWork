@@ -1,0 +1,11 @@
+{
+  "id": "ink.kina.stp.stw",
+  "name": "SmartTeachWork",
+  "version": "1.0.0",
+  "author": "HelloBang-Dev",
+  "description": "作业看板：按科目记下各科作业和截止时间，桌面小贴纸随时提醒，标完成、标重点、过期标红，支持置顶、锁定、鼠标穿透。",
+  "entry": "SmartTeachWork.dll",
+  "type": "SmartTeachWork.WorkPlugin",
+  "apiVersion": "1.5",
+  "builtin": false
+}

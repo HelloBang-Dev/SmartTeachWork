@@ -1,0 +1,382 @@
+<UserControl x:Class="SmartTeachWork.Settings.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Microsoft YaHei UI, Segoe UI" TextOptions.TextFormattingMode="Ideal">
+
+    <UserControl.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource StpCard}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource StpCardBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14,11"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+        <Style x:Key="Title" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource StpText}"/>
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource StpText}"/>
+            <Setter Property="Margin" Value="2,16,0,8"/>
+        </Style>
+        <Style x:Key="Row" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource StpText}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource StpSub}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+
+        <Style x:Key="Switch" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="Track" Width="40" Height="21" CornerRadius="11"
+                                Background="{DynamicResource StpTrack}" BorderBrush="{DynamicResource StpCardBorder}"
+                                BorderThickness="1">
+                            <Ellipse x:Name="Knob" Width="13" Height="13" Fill="{DynamicResource StpSub}"
+                                     HorizontalAlignment="Left" Margin="4,0,0,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource StpAccent}"/>
+                                <Setter TargetName="Track" Property="BorderBrush" Value="{DynamicResource StpAccent}"/>
+                                <Setter TargetName="Knob" Property="Fill" Value="#FFFFFF"/>
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,4,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Chip" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource StpSub}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="15" Background="Transparent"
+                                BorderBrush="{DynamicResource StpCardBorder}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StpHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ChipOn" TargetType="Button" BasedOn="{StaticResource Chip}">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="15" Background="{DynamicResource StpAccent}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Act" TargetType="Button">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource StpText}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="9" Background="{DynamicResource StpHover}"
+                                BorderBrush="{DynamicResource StpCardBorder}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource StpHeader}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ActPrimary" TargetType="Button" BasedOn="{StaticResource Act}">
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="9" Background="{DynamicResource StpAccent}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="StpSlider" TargetType="Slider">
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Width" Value="180"/>
+            <Setter Property="IsMoveToPointEnabled" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid VerticalAlignment="Center">
+                            <Border Height="4" CornerRadius="2" Background="{DynamicResource StpTrack}"/>
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Focusable="False" Opacity="0">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" CornerRadius="2" Background="{DynamicResource StpAccent}"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" Opacity="0">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Height="4" Background="Transparent"/>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="13" Height="13">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Fill="{DynamicResource StpAccent}"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{DynamicResource StpText}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource StpText}"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource StpCardBorder}">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="8,0" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,0,6,20">
+
+            <TextBlock Text="SmartTeachWork" Style="{StaticResource Title}"/>
+            <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0"
+                       Text="桌面上的作业看板：按科目记下各科作业和截止时间，标完成、标重点，过期会变红。看板是一块小贴纸，能拖、能调宽、能锁定、能鼠标穿透，放在屏幕上专门提醒还没交的作业。"/>
+
+            <!-- 今日概览 -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,6">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock x:Name="StateTitle" Style="{StaticResource Row}" Text="今天没有待办作业"/>
+                        <TextBlock x:Name="StateHint" Style="{StaticResource Hint}" Text="点「记一条作业」把今天布置的记下来。"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Style="{StaticResource Act}" Content="显示看板" Click="ShowBoard_Click"/>
+                        <Button Style="{StaticResource ActPrimary}" Content="记一条作业" Click="AddWork_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="看板" Style="{StaticResource Section}"/>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Row}" Text="显示作业看板"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="关掉之后桌面上的贴纸会收起，插件本身还在，随时可以再叫出来。"/>
+                    </StackPanel>
+                    <CheckBox x:Name="BoardSwitch" Style="{StaticResource Switch}" Checked="BoardSwitch_Changed" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Row}" Text="总在最前面"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="不让其它窗口把看板压到后面。上课投屏时建议开着。"/>
+                    </StackPanel>
+                    <CheckBox x:Name="TopmostSwitch" Style="{StaticResource Switch}" Checked="TopmostSwitch_Changed" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Row}" Text="锁定位置和宽度"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="锁上之后拖不动、调不了宽，避免上课时误碰挪走。要挪先来这里解锁。"/>
+                    </StackPanel>
+                    <CheckBox x:Name="LockSwitch" Style="{StaticResource Switch}" Checked="LockSwitch_Changed" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Row}" Text="鼠标穿透"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="打开后看板只是贴在屏幕上的样子，鼠标点它会穿到下面的软件，批注、点课件都不挡手（这时不能在看板上打勾）。"/>
+                    </StackPanel>
+                    <CheckBox x:Name="ThroughSwitch" Style="{StaticResource Switch}" Checked="ThroughSwitch_Changed" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Row}" Text="显示已完成的作业"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="默认勾完就从看板上收走，只留还没做的。"/>
+                    </StackPanel>
+                    <CheckBox x:Name="DoneSwitch" Style="{StaticResource Switch}" Checked="DoneSwitch_Changed" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Row}" Text="打开看板时先看哪一栏"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="ViewToday" Style="{StaticResource Chip}" Content="今天" Click="View_Click" Tag="today"/>
+                        <Button x:Name="ViewTomorrow" Style="{StaticResource Chip}" Content="明天" Click="View_Click" Tag="tomorrow"/>
+                        <Button x:Name="ViewWeek" Style="{StaticResource Chip}" Content="本周" Click="View_Click" Tag="week"/>
+                        <Button x:Name="ViewAll" Style="{StaticResource Chip}" Content="全部" Click="View_Click" Tag="all"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="看板右上角 ⇄ 也能随时切换。"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Row}" Text="怎么排"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="SortDue" Style="{StaticResource Chip}" Content="按截止时间" Click="Sort_Click" Tag="due"/>
+                        <Button x:Name="SortSubject" Style="{StaticResource Chip}" Content="按科目" Click="Sort_Click" Tag="subject"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="外观" Style="{StaticResource Section}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Row}" Text="配色"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <Button x:Name="ThemeAuto" Style="{StaticResource Chip}" Content="跟随 STP" Click="Theme_Click" Tag="auto"/>
+                        <Button x:Name="ThemeDark" Style="{StaticResource Chip}" Content="深色" Click="Theme_Click" Tag="dark"/>
+                        <Button x:Name="ThemeLight" Style="{StaticResource Chip}" Content="浅色" Click="Theme_Click" Tag="light"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Style="{StaticResource Row}" Text="字号"/>
+                        <TextBlock x:Name="FontVal" Style="{StaticResource Row}" HorizontalAlignment="Right" Foreground="{DynamicResource StpSub}"/>
+                    </Grid>
+                    <Slider x:Name="FontSlider" Style="{StaticResource StpSlider}" ValueChanged="FontSlider_Changed" Minimum="11" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,6,0,0" Width="320"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="教室里远看的话 16～18 比较合适。"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Style="{StaticResource Row}" Text="不透明度"/>
+                        <TextBlock x:Name="OpacityVal" Style="{StaticResource Row}" HorizontalAlignment="Right" Foreground="{DynamicResource StpSub}"/>
+                    </Grid>
+                    <Slider x:Name="OpacitySlider" Style="{StaticResource StpSlider}" ValueChanged="OpacitySlider_Changed" Minimum="0.55" Maximum="1" TickFrequency="0.01" Margin="0,6,0,0" Width="320"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="调低一点会透出下面的桌面，不那么挡视线。"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Style="{StaticResource Row}" Text="看板宽度"/>
+                        <TextBlock x:Name="WidthVal" Style="{StaticResource Row}" HorizontalAlignment="Right" Foreground="{DynamicResource StpSub}"/>
+                    </Grid>
+                    <Slider x:Name="WidthSlider" Style="{StaticResource StpSlider}" ValueChanged="WidthSlider_Changed" Minimum="300" Maximum="620" TickFrequency="10" Margin="0,6,0,0" Width="320"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="也可以直接拖看板右下角那三道斜线改宽度。"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="科目" Style="{StaticResource Section}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="记作业时从这里挑科目，点一下某个科目就删掉它（已有的作业记录不会丢）。"/>
+                    <WrapPanel x:Name="SubjectPanel" Margin="0,10,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBox x:Name="NewSubjectBox" Style="{StaticResource Field}" Width="160" Margin="0,0,8,0"/>
+                        <Button Style="{StaticResource Act}" Content="添加科目" Click="AddSubject_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="作业数据" Style="{StaticResource Section}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock x:Name="DataText" Style="{StaticResource Row}" Text="0 条作业"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="数据存在插件自己的目录里（works.json），换机器把这一份带上就行。"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Style="{StaticResource Act}" Content="清空已完成" Click="ClearDone_Click"/>
+                        <Button Style="{StaticResource Act}" Content="清空全部" Click="ClearAll_Click"/>
+                        <Button Style="{StaticResource Act}" Content="打开数据文件" Click="OpenData_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="怎么用" Style="{StaticResource Section}"/>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="· 点圆圈打勾，勾完的作业默认从看板收走（可在这里改成保留）。"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="· 看板上右键一条作业：标完成、编辑、标重点、删除。"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="· 拖标题栏挪位置，拖右下角三道斜线改宽度，位置和宽度都会记住。"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="· 截止今天 = 黄色“今天交”，过期没做 = 红色“已过期”，重点作业后面带 ★。"/>
+                    <TextBlock Style="{StaticResource Hint}" Text="· 想看更久的作业，把栏位切到「本周」或「全部」。"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+
