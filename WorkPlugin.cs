@@ -24,6 +24,8 @@ public sealed class WorkPlugin : IStpPlugin, IStpSettingsPlugin, IStpCapsulePlug
     {
         _host = host;
         Load();
+        // 调试用：STW_AUTOPEN=1 启动时直接把黑板贴贴出来
+        if (Environment.GetEnvironmentVariable("STW_AUTOPEN") == "1") ToggleBoard();
     }
 
     public void OnUnload()
@@ -207,6 +209,15 @@ public sealed class BoardWindow : Window
         Width = 420 * data.Scale;
         SizeToContent = SizeToContent.Height;
 
+        Resources = new ResourceDictionary
+        {
+            ["TextControlBackground"] = Brushes.Transparent,
+            ["TextControlBackgroundPointerOver"] = Brushes.Transparent,
+            ["TextControlBackgroundFocused"] = Brushes.Transparent,
+            ["TextControlBorderBrush"] = Brushes.Transparent,
+            ["TextControlBorderBrushPointerOver"] = Brushes.Transparent,
+            ["TextControlBorderBrushFocused"] = Brushes.Transparent
+        };
         Content = Build();
         Opened += (_, _) =>
         {
@@ -399,11 +410,11 @@ public sealed class BoardWindow : Window
             var path = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "SmartTeachPen", "data", "island.json");
-            if (!File.Exists(path)) return (now.ToString("HH:mm"), "", "");
+            if (!File.Exists(path)) return ("暂无课表", "", "");
 
             using var doc = JsonDocument.Parse(File.ReadAllText(path));
             var root = doc.RootElement;
-            if (!root.TryGetProperty("Periods", out var periods)) return (now.ToString("HH:mm"), "", "");
+            if (!root.TryGetProperty("Periods", out var periods)) return ("暂无课表", "", "");
 
             string? firstName = null;
             foreach (var p in periods.EnumerateArray())
@@ -417,10 +428,11 @@ public sealed class BoardWindow : Window
                 if (now.TimeOfDay < st) return ($"下一节 {name}", start, end);
             }
             return ("今天课上完了", "", "");
+            // 没有课表就不编，直接说没有
         }
         catch
         {
-            return (now.ToString("HH:mm"), "", "");
+            return ("暂无课表", "", "");
         }
     }
 }
