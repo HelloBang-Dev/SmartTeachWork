@@ -1,24 +1,40 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
-    <UseWPF>true</UseWPF>
+    <TargetFramework>net10.0-windows10.0.19041</TargetFramework>
     <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <EnableDynamicLoading>true</EnableDynamicLoading>
     <AssemblyName>SmartTeachWork</AssemblyName>
     <RootNamespace>SmartTeachWork</RootNamespace>
-    <Version>1.0.0</Version>
-    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <Version>2.0.0</Version>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <PluginId>ink.kina.stp.stw</PluginId>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\SmartTeachPen.PluginApi\SmartTeachPen.PluginApi.csproj" Private="false" />
+    <PackageReference Include="Avalonia" Version="12.1.4" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="manifest.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="icon.png" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="F:\SmartTeachPen\SmartTeachPen.Sdk\SmartTeachPen.Sdk.csproj">
+      <Private>false</Private>
+    </ProjectReference>
   </ItemGroup>
+
+  <ItemGroup>
+    <None Update="manifest.json;icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="DeployToStp" AfterTargets="Build">
+    <PropertyGroup>
+      <StpPluginDir>$(LOCALAPPDATA)\SmartTeachPen\data\plugins\$(PluginId)</StpPluginDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(StpPluginDir)" />
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).dll" DestinationFolder="$(StpPluginDir)" />
+    <Copy SourceFiles="manifest.json" DestinationFolder="$(StpPluginDir)" />
+    <Copy SourceFiles="icon.png" DestinationFolder="$(StpPluginDir)" Condition="Exists('icon.png')" />
+    <Message Importance="high" Text="已部署插件到 $(StpPluginDir)" />
+  </Target>
 
 </Project>
