@@ -217,7 +217,7 @@ public sealed class WorkBoardWindow : Window
     {
         _data = data;
         Title = "SmartTeachWork";
-        WindowDecorations = WindowDecorations.None;
+        SystemDecorations = SystemDecorations.None;
         ShowInTaskbar = false;
         CanResize = false;
         Topmost = false;
@@ -494,3 +494,4 @@ public sealed class WorkBoardWindow : Window
         catch { return ("", ""); }
     }
 }
+
