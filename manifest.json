@@ -3,7 +3,7 @@
   "name": "SmartTeachWork",
   "version": "2.0.0",
   "author": "HelloBang-Dev",
-  "description": "黑板贴：像贴一块小黑板在桌面，显示日期、星期、周次、当前/下一节课和倒计时，下面能随手写今天的作业与提醒；可拖动、可置顶、双击编辑、颜色跟主题。",
+  "description": "自习课作业看板：摊在桌面最底层的一屏便利贴，每科一张，直接点着写作业；可全屏占满展示，顶部带日期周次与下课倒计时。",
   "entry": "SmartTeachWork.dll",
   "type": "SmartTeachWork.WorkPlugin",
   "apiVersion": "2.0",
